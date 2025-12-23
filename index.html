@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET EVS Mock Test - Part 4 (Bilingual)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e0f7fa; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #00796b, #4db6ac); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #b2dfdb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #80cbc4; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #00796b; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e0f2f1; border-color: #00796b; }
+        #submit-btn { width: 100%; padding: 15px; background: #00796b; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #00796b; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: EVS Grand Test - Part 4</h1>
+        <p>నివాసాలు - రవాణా - కమ్యూనికేషన్ - పటాలు | Shelters - Transport - Communication - Maps</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #004d40; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #00796b;">Part 4 Completed!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "భారతదేశంలో అతిపెద్ద రైల్వే నెట్‌వర్క్ ఉన్న రాష్ట్రం ఏది? | Which state in India has the largest railway network?",
+            options: ["మహారాష్ట్ర | Maharashtra", "ఉత్తర ప్రదేశ్ | Uttar Pradesh", "తమిళనాడు | Tamil Nadu", "రాజస్థాన్ | Rajasthan"],
+            correct: 1
+        },
+        {
+            q: "ఒక వ్యక్తి అస్సాంలో నివసిస్తున్నాడు. అక్కడ అధిక వర్షాలు పడతాయి. అతను తన ఇంటిని ఎలా నిర్మించుకోవాలి? (Application) | A person lives in Assam where it rains heavily. How should he build his house?",
+            options: ["మట్టి గోడలతో | With mud walls", "వెదురు స్తంభాలపై నేల నుండి ఎత్తులో | On bamboo stilts high above the ground", "మంచుతో | With ice", "కేవలం రాళ్లతో | Only with stones"],
+            correct: 1
+        },
+        {
+            q: "గ్లోబ్ పై నీటిని ఏ రంగుతో సూచిస్తారు? | Which color represents water on a globe?",
+            options: ["ఆకుపచ్చ | Green", "నీలం | Blue", "గోధుమ | Brown", "ఎరుపు | Red"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో కమ్యూనికేషన్ కు సంబంధించిన 'మాస్ మీడియా' ఏది? | Which of the following is 'Mass Media' related to communication?",
+            options: ["లేఖ | Letter", "టెలిఫోన్ | Telephone", "వార్తాపత్రిక | Newspaper", "టెలిగ్రామ్ | Telegram"],
+            correct: 2
+        },
+        {
+            q: "తెలంగాణలో 'తర్లపాడు' దేనికి ప్రసిద్ధి? | What is Tarlapadu in Telangana famous for?",
+            options: ["నేత వస్త్రాలు | Handlooms", "కూరగాయలు | Vegetables", "నైలాన్ తాళ్లు | Nylon ropes", "బొమ్మలు | Toys"],
+            correct: 2
+        },
+        {
+            q: "రాము ఉత్తర దిశకు అభిముఖంగా నిలబడ్డాడు. అతని కుడి వైపు ఏ దిశ ఉంటుంది? (Application) | Ramu is facing North. Which direction is to his right?",
+            options: ["దక్షిణం | South", "పశ్చిమం | West", "తూర్పు | East", "వాయువ్యం | North-West"],
+            correct: 2
+        },
+        {
+            q: "కాశ్మీర్ లోని ఇళ్ళలో కిటికీలపై ఉండే అందమైన చెక్కడాలను ఏమంటారు? | What are the beautiful wood carvings on windows in Kashmir houses called?",
+            options: ["ఖతమ్ బంద్ | Khatamband", "రెబో | Rebo", "మెహ్రాబ్ | Mehraab", "డోంగా | Donga"],
+            correct: 2
+        },
+        {
+            q: "ట్రాఫిక్ సిగ్నల్ లో 'పసుపు రంగు' లైటు దేనిని సూచిస్తుంది? | What does the 'Yellow' light in a traffic signal indicate?",
+            options: ["వెళ్ళమని | Go", "ఆగమని | Stop", "సిద్ధంగా ఉండమని | Get ready", "వేగంగా వెళ్ళమని | Go fast"],
+            correct: 2
+        },
+        {
+            q: "పిన్ కోడ్ (PIN Code) లోని మొదటి అంకె దేనిని సూచిస్తుంది? | What does the first digit of a PIN Code represent?",
+            options: ["జిల్లా | District", "రాష్ట్రం లేదా ప్రాంతం | State or Region", "గ్రామం | Village", "పోస్ట్ ఆఫీస్ సంఖ్య | Post office number"],
+            correct: 1
+        },
+        {
+            q: "మంచు ప్రాంతాల్లో నివసించే వారు కట్టుకునే ఇళ్ళను ఏమంటారు? | Houses built by people living in icy regions are called?",
+            options: ["క్యావాన్ | Caravan", "ఇగ్లూ | Igloo", "హౌస్ బోట్ | Houseboat", "బంగ్లా | Bungalow"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో ఏది పురాతన కమ్యూనికేషన్ పద్ధతి? | Which of the following is an ancient method of communication?",
+            options: ["ఇమెయిల్ | Email", "పావురాల ద్వారా సమాచారం | Pigeons", "వాట్సాప్ | WhatsApp", "ఫాక్స్ | Fax"],
+            correct: 1
+        },
+        {
+            q: "భారతదేశంలో మొదటి రైలు ఏ సంవత్సరంలో ప్రారంభమైంది? | In which year did the first train start in India?",
+            options: ["1853", "1947", "1901", "1885"],
+            correct: 0
+        },
+        {
+            q: "పటం (Map) లో ఆకుపచ్చ రంగు దేనిని సూచిస్తుంది? | What does Green color represent on a Map?",
+            options: ["పర్వతాలు | Mountains", "మైదానాలు/అడవులు | Plains/Forests", "ఎడారులు | Deserts", "సముద్రాలు | Oceans"],
+            correct: 1
+        },
+        {
+            q: "శ్రీనగర్ లోని దాల్ సరస్సులో కనిపించే ప్రయాణించే ఇళ్ళను ఏమంటారు? | Floating houses seen in Dal Lake, Srinagar are called?",
+            options: ["డోంగా | Donga", "టెంట్ | Tent", "గుడిసె | Hut", "అపార్ట్మెంట్ | Apartment"],
+            correct: 0
+        },
+        {
+            q: "మీరు ఒక అడవిలో దారి తప్పిపోయారు. రాత్రివేళ 'ధ్రువ నక్షత్రం' మీకు కనిపిస్తే అది ఏ దిశను చూపుతుంది? (Application) | You are lost in a forest. If you see the 'Pole Star' at night, which direction does it show?",
+            options: ["తూర్పు | East", "దక్షిణం | South", "ఉత్తరం | North", "పశ్చిమం | West"],
+            correct: 2
+        },
+        {
+            q: "రవాణా సౌకర్యాల వల్ల కలిగే ప్రధాన ప్రయోజనం? | Main advantage of transport facilities?",
+            options: ["సమయం ఆదా | Save time", "వ్యాపార అభివృద్ధి | Business growth", "సుదూర ప్రాంతాలకు వెళ్లడం | Traveling long distances", "పైవన్నీ | All"],
+            correct: 3
+        },
+        {
+            q: "రాజస్థాన్ లోని ఇళ్ళు మట్టితో నిర్మించి, పైకప్పు ముళ్ళ పొదలతో ఎందుకు ఉంటుంది? (Application) | Why are houses in Rajasthan made of mud with thorny bush roofs?",
+            options: ["అక్కడ వర్షాలు ఎక్కువ కాబట్టి | More rain", "వేడి నుండి రక్షణ కోసం | To protect from heat", "దొంగల భయం వల్ల | Fear of thieves", "అందంగా ఉండటానికి | For beauty"],
+            correct: 1
+        },
+        {
+            q: "కింది వాటిలో కమ్యూనికేషన్ కు అత్యంత వేగవంతమైన సాధనం? | Which of the following is the fastest tool of communication?",
+            options: ["పోస్ట్ కార్డు | Post card", "ఇంటర్నెట్ | Internet", "వార్తాపత్రిక | Newspaper", "రేడియో | Radio"],
+            correct: 1
+        },
+        {
+            q: "గ్రామ పంచాయితీకి అధిపతి ఎవరు? | Who is the head of Gram Panchayat?",
+            options: ["కలెక్టర్ | Collector", "సర్పంచ్ | Sarpanch", "ఎంపీపీ | MPP", "తహశీల్దార్ | Tahsildar"],
+            correct: 1
+        },
+        {
+            q: "జీబ్రా క్రాసింగ్ (Zebra Crossing) దేని కోసం ఉపయోగిస్తారు? | What is Zebra Crossing used for?",
+            options: ["వాహనాలు ఆపడానికి | To stop vehicles", "పాదచారులు రోడ్డు దాటడానికి | For pedestrians to cross", "సైకిళ్ళు వెళ్ళడానికి | For cycles", "ట్రాఫిక్ పోలీసుల కోసం | For traffic police"],
+            correct: 1
+        },
+        {
+            q: "విమానాలు ఎగిరే ఎత్తును కొలిచే పరికరం? | Instrument used to measure the altitude of an aircraft?",
+            options: ["బారోమీటర్ | Barometer", "ఆల్టిమీటర్ | Altimeter", "హైగ్రోమీటర్ | Hygrometer", "అనిమోమీటర్ | Anemometer"],
+            correct: 1
+        },
+        {
+            q: "పటాలలో దిశలను గుర్తించేటప్పుడు పై భాగం ఎల్లప్పుడూ దేనిని సూచిస్తుంది? | In maps, the top part always represents which direction?",
+            options: ["దక్షిణం | South", "ఉత్తరం | North", "తూర్పు | East", "పశ్చిమం | West"],
+            correct: 1
+        },
+        {
+            q: "మీ జిల్లాలో పండించే పంటల గురించి తెలుసుకోవడానికి ఏ రకమైన పటం చూడాలి? (Application) | Which type of map should you look at to know about crops grown in your district?",
+            options: ["నైసర్గిక పటం | Physical map", "రాజకీయ పటం | Political map", "విషయాత్మక పటం | Thematic map", "ఏదీ కాదు | None"],
+            correct: 2
+        },
+        {
+            q: "ఒక ప్రాంతం నుండి మరొక ప్రాంతానికి వలస వెళ్ళడానికి ప్రధాన కారణం? | Main reason for migration from one place to another?",
+            options: ["ఉపాధి వేటలో | Search of employment", "మెరుగైన విద్య | Better education", "వివాహం | Marriage", "పైవన్నీ | All"],
+            correct: 3
+        },
+        {
+            q: "తంతి తపాలా (Telegraph) సేవలు భారతదేశంలో ఎప్పుడు నిలిపివేయబడ్డాయి? | When were Telegram services stopped in India?",
+            options: ["2010", "2013", "2015", "2018"],
+            correct: 1
+        },
+        {
+            q: "చక్రం కనిపెట్టడం వల్ల రవాణాలో వచ్చిన మార్పు ఏమిటి? | What change did the invention of the wheel bring to transport?",
+            options: ["ప్రయాణం కష్టమైంది", "వేగం పెరిగింది, శ్రమ తగ్గింది | Speed increased, effort reduced", "సమయం పెరిగింది", "ఏదీ మారలేదు"],
+            correct: 1
+        },
+        {
+            q: "భూకంపాలు సంభవించే ప్రాంతాల్లో ఇళ్ళు దేనితో నిర్మించడం శ్రేయస్కరం? | Houses in earthquake-prone areas should ideally be built with?",
+            options: ["భారీ రాళ్లు | Heavy stones", "సిమెంటు | Cement", "చెక్క/తేలికపాటి వస్తువులు | Wood/Light materials", "గాజు | Glass"],
+            correct: 2
+        },
+        {
+            q: "జాతీయ రహదారుల (National Highways) నిర్వహణ బాధ్యత ఎవరిది? | Who is responsible for the maintenance of National Highways?",
+            options: ["రాష్ట్ర ప్రభుత్వం", "కేంద్ర ప్రభుత్వం | Central Government", "జిల్లా యంత్రాంగం", "గ్రామ పంచాయితీ"],
+            correct: 1
+        },
+        {
+            q: "పటంలో ఎత్తుపల్లాలను దేని ద్వారా సూచిస్తారు? | How are elevations shown on a map?",
+            options: ["రంగుల ద్వారా | Colors", "లైన్ల ద్వారా | Contour lines", "చుక్కల ద్వారా | Dots", "పైవన్నీ | All"],
+            correct: 1
+        },
+        {
+            q: "మీరు ఒక ఊరికి వెళ్లాలి, అక్కడ రైలు మార్గం లేదు, బస్సు కూడా తక్కువగా నడుస్తుంది. ఆ సమయంలో తక్కువ ఖర్చుతో వెళ్ళడానికి ఏది ఉత్తమం? (Application) | You need to go to a place with no trains and rare buses. What's the best low-cost way to travel?",
+            options: ["విమానం | Aeroplane", "టాక్సీ | Taxi", "సొంత సైకిల్ లేదా నడక | Own cycle or walking", "హెలికాప్టర్ | Helicopter"],
+            correct: 2
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
